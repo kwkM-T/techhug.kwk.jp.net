@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techhug.kwk.jp.net/sitemap-index.xml
