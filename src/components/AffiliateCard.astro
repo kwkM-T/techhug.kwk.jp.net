@@ -1,5 +1,6 @@
 ﻿---
 import affiliatesData from '../data/affiliates.json';
+import saleBanner from '../data/saleBanner.json';
 
 interface AffiliateItem {
   id: string;
@@ -8,6 +9,7 @@ interface AffiliateItem {
   description: string;
   imageUrl?: string | null;
   amazonUrl?: string | null;
+  amazonLabel?: string | null;
   rakutenUrl?: string | null;
   otherUrl?: string | null;
   otherLabel?: string | null;
@@ -15,9 +17,10 @@ interface AffiliateItem {
 
 interface Props {
   id: string | number;
+  showSaleBanner?: boolean;
 }
 
-const { id } = Astro.props;
+const { id, showSaleBanner = true } = Astro.props;
 const targetId = String(id);
 
 // affiliates.json から id または aliases に一致する商品データを検索
@@ -32,16 +35,117 @@ if (!item) {
 
 // メインの遷移先URL（AmazonがあればAmazon、無ければ楽天またはその他）
 const primaryUrl = item?.amazonUrl || item?.rakutenUrl || item?.otherUrl || '#';
+const isPrimeCard = item?.id === 'amazon-prime';
+
+// セール告知バナーを表示するかどうか（Prime専用スリムカードには表示しない）
+const shouldShowSaleBanner = Boolean(
+  item &&
+  !isPrimeCard &&
+  saleBanner.enabled &&
+  showSaleBanner &&
+  (!saleBanner.showOnAmazonOnly || item.amazonUrl)
+);
 ---
 
-{item && (
-  <div class="my-8 bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow duration-200 relative overflow-hidden not-prose">
-    <div class="absolute top-2 right-2 bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-0.5 rounded border border-slate-200">
-      PR
-    </div>
+{item && isPrimeCard && (
+  <div class="my-6 not-prose">
+    <a
+      href={primaryUrl}
+      target="_blank"
+      rel="nofollow sponsored noopener"
+      class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 rounded-xl bg-gradient-to-r from-[#0d3b75] via-[#0a4da2] to-[#0077eb] hover:brightness-110 text-white px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm hover:shadow-md transition-all duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0077eb]"
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="shrink-0 rounded-lg bg-white/15 border border-white/25 px-3 py-1.5 text-white text-center shadow-2xs">
+          <span class="block text-base font-black tracking-tight lowercase leading-none">prime</span>
+        </span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug truncate">
+              {item.title}
+            </h4>
+            <span class="shrink-0 bg-white/20 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-white/30">
+              PR
+            </span>
+          </div>
+          {item.description && (
+            <p class="mt-0.5 text-xs text-sky-50 leading-snug line-clamp-2 sm:line-clamp-1">
+              {item.description}
+            </p>
+          )}
+        </div>
+      </div>
 
-    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
-      {item.imageUrl && (
+      <span class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 bg-white text-[#0d3b75] group-hover:bg-sky-50 text-xs font-extrabold rounded-md shadow-2xs transition w-full sm:w-auto text-center whitespace-nowrap">
+        <span>{item.amazonLabel || '30日間無料で試す'}</span>
+        <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+      </span>
+    </a>
+  </div>
+)}
+
+{item && !isPrimeCard && (
+  <div class="my-8 not-prose">
+    {shouldShowSaleBanner && (
+      <a
+        href={saleBanner.url}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class="group relative block overflow-hidden rounded-md border border-[#edac20] bg-[#fff9ed] px-2.5 py-1.5 sm:px-3 sm:py-1.5 mb-2 text-[#092b4a] transition hover:brightness-[0.98] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#245f8f]"
+      >
+        <!-- 右側の装飾用ポイントコインSVG -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 right-1 flex items-center opacity-50 sm:opacity-90 select-none"
+        >
+          <svg class="h-12 w-36 sm:h-14 sm:w-52" viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(24, 18) rotate(-14)">
+              <circle cx="16" cy="16" r="14" fill="#FBBF24" stroke="#D97706" stroke-width="2" />
+              <circle cx="16" cy="16" r="10.5" fill="#FDE68A" />
+              <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">P</text>
+            </g>
+            <g transform="translate(76, 6) rotate(12)">
+              <circle cx="14" cy="14" r="12" fill="#FBBF24" stroke="#D97706" stroke-width="2" />
+              <circle cx="14" cy="14" r="9" fill="#FDE68A" />
+              <text x="14" y="18.5" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">P</text>
+            </g>
+            <g transform="translate(120, 24) rotate(-8)">
+              <circle cx="16" cy="16" r="14" fill="#FBBF24" stroke="#D97706" stroke-width="2" />
+              <circle cx="16" cy="16" r="10.5" fill="#FDE68A" />
+              <text x="16" y="21" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">P</text>
+            </g>
+            <g transform="translate(168, 10) rotate(18)">
+              <circle cx="15" cy="15" r="13" fill="#FBBF24" stroke="#D97706" stroke-width="2" />
+              <circle cx="15" cy="15" r="9.5" fill="#FDE68A" />
+              <text x="15" y="19.5" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">P</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-start gap-0.5 pr-10 sm:pr-36">
+          <strong class="text-[13px] sm:text-base font-extrabold leading-tight tracking-tight group-hover:underline">
+            {saleBanner.title}
+          </strong>
+          {saleBanner.subtitle && (
+            <span class="text-[11px] sm:text-xs font-normal leading-tight text-[#092b4a]/90">
+              {saleBanner.subtitle}
+            </span>
+          )}
+          {saleBanner.note && (
+            <small class="text-[9px] sm:text-[10px] font-normal leading-tight text-[#092b4a]/75">
+              {saleBanner.note}
+            </small>
+          )}
+        </div>
+      </a>
+    )}
+
+    <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow duration-200 relative overflow-hidden">
+      <div class="absolute top-2 right-2 bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-0.5 rounded border border-slate-200">
+        PR
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
         <div class="w-full sm:w-44 h-44 sm:h-44 shrink-0 flex items-center justify-center bg-slate-50 rounded-lg p-2 border border-slate-100 overflow-hidden">
           <a
             href={primaryUrl}
@@ -50,81 +154,110 @@ const primaryUrl = item?.amazonUrl || item?.rakutenUrl || item?.otherUrl || '#';
             class="w-full h-full flex items-center justify-center group"
             title={item.title}
           >
-            <img
-              src={item.imageUrl}
-              alt={item.title}
-              class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200"
-              loading="lazy"
-            />
+            {item.imageUrl ? (
+              <>
+                <img
+                  src={item.imageUrl}
+                  alt={item.title}
+                  class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                  loading="lazy"
+                  onerror="this.classList.add('hidden'); if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center text-slate-400 gap-1.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                  <span class="text-[11px] font-semibold">TechHug Pick</span>
+                </div>
+              </>
+            ) : item.id === 'amazon-prime' ? (
+              <div class="w-full h-full rounded-md bg-gradient-to-br from-[#00a8e1] to-[#0073b1] text-white flex flex-col items-center justify-center p-4 text-center group-hover:scale-[1.02] transition-transform duration-200">
+                <span class="text-2xl font-black tracking-tight lowercase leading-none">prime</span>
+                <span class="mt-2 inline-block bg-white/20 backdrop-blur-xs text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  30日間無料体験
+                </span>
+              </div>
+            ) : (
+              <div class="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span class="text-[11px] font-semibold">TechHug Pick</span>
+              </div>
+            )}
           </a>
         </div>
-      )}
 
-      <div class="flex-grow flex flex-col justify-between w-full">
-        <div>
-          <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug pr-8">
-            <a
-              href={primaryUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener"
-              class="hover:text-emerald-600 transition-colors"
-            >
-              {item.title}
-            </a>
-          </h4>
+        <div class="flex-grow flex flex-col justify-between w-full">
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug pr-8">
+              <a
+                href={primaryUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="hover:text-emerald-600 transition-colors"
+              >
+                {item.title}
+              </a>
+            </h4>
 
-          {item.description && (
-            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              {item.description}
-            </p>
-          )}
-        </div>
+            {item.description && (
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {item.description}
+              </p>
+            )}
+          </div>
 
-        <div class="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
-          {item.amazonUrl && (
-            <a
-              href={item.amazonUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener"
-              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-[#ff9900] hover:bg-[#e68a00] text-white text-xs font-bold rounded-md shadow-xs hover:shadow transition-all duration-150 w-full sm:w-auto min-w-[120px] text-center"
-            >
-              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
-                <path d="M13.92 3.82c-.93 0-1.8.2-2.59.56l.33 1.15c.67-.32 1.4-.49 2.19-.49 2.05 0 3.32 1.05 3.32 2.8v.3c-.63-.33-1.42-.51-2.31-.51-2.4 0-4.04 1.34-4.04 3.32 0 1.95 1.49 3.19 3.55 3.19 1.4 0 2.44-.6 3.01-1.61v1.39h1.36V7.78c0-2.47-1.87-3.96-4.83-3.96zm.52 9.53c-1.4 0-2.37-.8-2.37-2.07 0-1.28.98-2.07 2.45-2.07.72 0 1.35.19 1.83.54v1.54c-.45 1.25-1.19 2.06-1.91 2.06zm-7.9 4.39c4.27 2.37 9.87 2.01 13.98-.94.2-.14.41.05.27.23-3.92 3.42-9.76 3.73-14.46 1.06-.32-.18-.08-.54.21-.35z"/>
-              </svg>
-              <span>Amazonで見る</span>
-            </a>
-          )}
+          <div class="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
+            {item.amazonUrl && (
+              <a
+                href={item.amazonUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-[#ff9900] hover:bg-[#e68a00] text-white text-xs font-bold rounded-md shadow-xs hover:shadow transition-all duration-150 w-full sm:w-auto min-w-[120px] text-center"
+              >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                  <path d="M13.92 3.82c-.93 0-1.8.2-2.59.56l.33 1.15c.67-.32 1.4-.49 2.19-.49 2.05 0 3.32 1.05 3.32 2.8v.3c-.63-.33-1.42-.51-2.31-.51-2.4 0-4.04 1.34-4.04 3.32 0 1.95 1.49 3.19 3.55 3.19 1.4 0 2.44-.6 3.01-1.61v1.39h1.36V7.78c0-2.47-1.87-3.96-4.83-3.96zm.52 9.53c-1.4 0-2.37-.8-2.37-2.07 0-1.28.98-2.07 2.45-2.07.72 0 1.35.19 1.83.54v1.54c-.45 1.25-1.19 2.06-1.91 2.06zm-7.9 4.39c4.27 2.37 9.87 2.01 13.98-.94.2-.14.41.05.27.23-3.92 3.42-9.76 3.73-14.46 1.06-.32-.18-.08-.54.21-.35z"/>
+                </svg>
+                <span>{item.amazonLabel || 'Amazonで見る'}</span>
+              </a>
+            )}
 
-          {item.rakutenUrl && (
-            <a
-              href={item.rakutenUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener"
-              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-[#bf0000] hover:bg-[#990000] text-white text-xs font-bold rounded-md shadow-xs hover:shadow transition-all duration-150 w-full sm:w-auto min-w-[120px] text-center"
-            >
-              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10"/>
-                <path fill="#ffffff" d="M8 8h4.5a2.5 2.5 0 0 1 0 5H10v3H8V8zm2 3.5h2.5a1 1 0 0 0 0-2H10v2z"/>
-              </svg>
-              <span>楽天市場で見る</span>
-            </a>
-          )}
+            {item.rakutenUrl && (
+              <a
+                href={item.rakutenUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-[#bf0000] hover:bg-[#990000] text-white text-xs font-bold rounded-md shadow-xs hover:shadow transition-all duration-150 w-full sm:w-auto min-w-[120px] text-center"
+              >
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path fill="#ffffff" d="M8 8h4.5a2.5 2.5 0 0 1 0 5H10v3H8V8zm2 3.5h2.5a1 1 0 0 0 0-2H10v2z"/>
+                </svg>
+                <span>楽天市場で見る</span>
+              </a>
+            )}
 
-          {item.otherUrl && (
-            <a
-              href={item.otherUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener"
-              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold rounded-md shadow-xs hover:shadow transition-all duration-150 w-full sm:w-auto min-w-[120px] text-center"
-            >
-              <span>{item.otherLabel || '公式ストアを見る'}</span>
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-          )}
+            {item.otherUrl && (
+              <a
+                href={item.otherUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold rounded-md shadow-xs hover:shadow transition-all duration-150 w-full sm:w-auto min-w-[120px] text-center"
+              >
+                <span>{item.otherLabel || '公式ストアを見る'}</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>
