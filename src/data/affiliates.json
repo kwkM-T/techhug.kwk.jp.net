@@ -253,5 +253,47 @@
         "rakutenUrl":  null,
         "otherUrl":  null,
         "otherLabel":  null
+    },
+    {
+        "id":  "echo-show8",
+        "aliases":  [
+                        "22"
+                    ],
+        "category":  "スマートホーム",
+        "title":  "Echo Show 8 (2025年発売) - 8.7インチHDディスプレイ with Alexa",
+        "description":  "8.7インチHDディスプレイ＆空間オーディオ搭載の最新モデル。Alexa+の視覚情報や家族のスケジュール管理、リビングのメイン機に最適。",
+        "imageUrl":  "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61yUINVeD5L._AC_SL1500_.jpg",
+        "amazonUrl":  "https://www.amazon.co.jp/dp/B0DYC5NRM7?th=1&linkCode=ll2&tag=kwkm08-22&linkId=01405aa99d24f84a6df1dfb9a31ab46d&ref_=as_li_ss_tl",
+        "rakutenUrl":  null,
+        "otherUrl":  null,
+        "otherLabel":  null
+    },
+    {
+        "id":  "echo-show15",
+        "aliases":  [
+                        "23"
+                    ],
+        "category":  "スマートホーム",
+        "title":  "Echo Show 15 (第2世代) - 15.6インチフルHDスマートディスプレイ with Alexa",
+        "description":  "壁掛け対応の15.6インチ大画面＆Fire TV機能搭載モデル。家族の予定管理やメモ共有、動画視聴までこなすファミリーハブの決定版。",
+        "imageUrl":  "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71kzcD3tCAL._AC_SL1500_.jpg",
+        "amazonUrl":  "https://www.amazon.co.jp/dp/B0C7Y1N38H?th=1&linkCode=ll2&tag=kwkm08-22&linkId=6169871fc47c19e6cdae95d88cdb34e2&ref_=as_li_ss_tl",
+        "rakutenUrl":  null,
+        "otherUrl":  null,
+        "otherLabel":  null
+    },
+    {
+        "id":  "echo-show11",
+        "aliases":  [
+                        "24"
+                    ],
+        "category":  "スマートホーム",
+        "title":  "Echo Show 11 (2025年発売) - 11インチフルHDスマートディスプレイ with Alexa",
+        "description":  "シームレスなデザインに11インチフルHD画面と空間オーディオを搭載。リビングやダイニングでも見やすく、Alexa+の画面表示を存分に活かせる新サイズモデル。",
+        "imageUrl":  "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61k8saszxzL._AC_SL1500_.jpg",
+        "amazonUrl":  "https://www.amazon.co.jp/dp/B0DYBQJZ2W?th=1&linkCode=ll2&tag=kwkm08-22&linkId=e85a50f7ae02c7d228b61c8f782f522a&ref_=as_li_ss_tl",
+        "rakutenUrl":  null,
+        "otherUrl":  null,
+        "otherLabel":  null
     }
 ]
