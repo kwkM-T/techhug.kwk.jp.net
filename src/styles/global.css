@@ -20,88 +20,124 @@
 }
 
 /* ブログ記事（Cocoon風の見出し・装飾） */
-.prose {
-  overflow-wrap: break-word;
-  word-break: break-word;
-}
-
-.prose img {
-  max-width: 100%;
-  height: auto;
-}
-
-.prose pre {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-.prose table {
-  display: block;
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.prose h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #1a202c;
-  border-left: 5px solid #2563eb;
-  padding: 0.45rem 0.75rem;
-  background-color: #f8fafc;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  border-radius: 0 4px 4px 0;
-}
-
-.prose h3 {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #2d3748;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 0.35rem;
-  margin-top: 1.75rem;
-  margin-bottom: 0.75rem;
-}
-
-@media (min-width: 640px) {
-  .prose h2 {
-    font-size: 1.45rem;
-    padding: 0.5rem 0.75rem;
+@layer components {
+  .prose {
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
-  .prose h3 {
+  .prose :where(img):not(:where(.not-prose, .not-prose *)) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .prose :where(pre):not(:where(.not-prose, .not-prose *)) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .prose :where(table):not(:where(.not-prose, .not-prose *)) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .prose :where(thead):not(:where(.not-prose, .not-prose *)) {
+    background-color: #f1f5f9;
+  }
+
+  .prose :where(th, td):not(:where(.not-prose, .not-prose *)) {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #e2e8f0;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .prose :where(thead th):not(:where(.not-prose, .not-prose *)) {
+    color: #0f172a;
+    font-weight: 700;
+    border-bottom: 2px solid #cbd5e1;
+    white-space: nowrap;
+  }
+
+  .prose :where(tbody th:first-child, tbody td:first-child):not(:where(.not-prose, .not-prose *)) {
+    white-space: nowrap;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-weight: 600;
+    width: 1%;
+  }
+
+  .prose :where(tbody td:not(:first-child)):not(:where(.not-prose, .not-prose *)) {
+    min-width: 12rem;
+  }
+
+  .prose :where(h2):not(:where(.not-prose, .not-prose *)) {
     font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a202c;
+    border-left: 5px solid #2563eb;
+    padding: 0.45rem 0.75rem;
+    background-color: #f8fafc;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-radius: 0 4px 4px 0;
   }
-}
 
-.prose p {
-  margin-bottom: 1.35rem;
-  color: #2d3748;
-}
+  .prose :where(h3):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2d3748;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0.35rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
 
-.prose a {
-  color: #2563eb;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+  @media (min-width: 640px) {
+    .prose :where(h2):not(:where(.not-prose, .not-prose *)) {
+      font-size: 1.45rem;
+      padding: 0.5rem 0.75rem;
+    }
 
-.prose a:hover {
-  color: #1d4ed8;
-}
+    .prose :where(h3):not(:where(.not-prose, .not-prose *)) {
+      font-size: 1.25rem;
+    }
+  }
 
-.prose ul, .prose ol {
-  margin-top: 0.75rem;
-  margin-bottom: 1.25rem;
-  padding-left: 1.5rem;
-}
+  .prose :where(p):not(:where(.not-prose, .not-prose *)) {
+    margin-bottom: 1.35rem;
+    color: #2d3748;
+  }
 
-.prose blockquote {
-  border-left: 4px solid #94a3b8;
-  background-color: #f1f5f9;
-  padding: 0.75rem 1.25rem;
-  margin: 1.25rem 0;
-  border-radius: 2px;
-  color: #475569;
-  font-style: normal;
+  .prose :where(a):not(:where(.not-prose, .not-prose *)) {
+    color: #2563eb;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose :where(a):not(:where(.not-prose, .not-prose *)):hover {
+    color: #1d4ed8;
+  }
+
+  .prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  .prose :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+    border-left: 4px solid #94a3b8;
+    background-color: #f1f5f9;
+    padding: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+    border-radius: 2px;
+    color: #475569;
+    font-style: normal;
+  }
 }

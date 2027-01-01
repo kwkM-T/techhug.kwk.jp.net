@@ -53,33 +53,41 @@ const shouldShowSaleBanner = Boolean(
       href={primaryUrl}
       target="_blank"
       rel="nofollow sponsored noopener"
-      class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 rounded-xl bg-gradient-to-r from-[#0d3b75] via-[#0a4da2] to-[#0077eb] hover:brightness-110 text-white px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm hover:shadow-md transition-all duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0077eb]"
+      class="group relative block overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm hover:shadow-md transition-all duration-200 no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0077eb]"
     >
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="shrink-0 rounded-lg bg-white/15 border border-white/25 px-3 py-1.5 text-white text-center shadow-2xs">
-          <span class="block text-base font-black tracking-tight lowercase leading-none">prime</span>
-        </span>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug truncate">
-              {item.title}
-            </h4>
-            <span class="shrink-0 bg-white/20 text-white text-[9px] font-bold px-1.5 py-0.5 rounded border border-white/30">
-              PR
-            </span>
-          </div>
-          {item.description && (
-            <p class="mt-0.5 text-xs text-sky-50 leading-snug line-clamp-2 sm:line-clamp-1">
-              {item.description}
-            </p>
-          )}
-        </div>
-      </div>
+      <!-- 上部のプライムブルーアクセントライン -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0d3b75] via-[#0077eb] to-[#00a8e1]"></div>
 
-      <span class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 bg-white text-[#0d3b75] group-hover:bg-sky-50 text-xs font-extrabold rounded-md shadow-2xs transition w-full sm:w-auto text-center whitespace-nowrap">
-        <span>{item.amazonLabel || '30日間無料で試す'}</span>
-        <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
-      </span>
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+          <!-- Prime ロゴバッジ -->
+          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-[#0d3b75] to-[#0077eb] text-white flex flex-col items-center justify-center shadow-xs">
+            <span class="text-sm font-black tracking-tight lowercase leading-none">prime</span>
+            <span class="mt-1 text-[9px] font-bold text-sky-100 leading-none">公式</span>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 class="text-base font-extrabold text-slate-900 leading-snug">
+                {item.title}
+              </h4>
+              <span class="shrink-0 bg-slate-100 text-slate-500 text-[10px] font-bold px-1.5 py-0.5 rounded border border-slate-200">
+                PR
+              </span>
+            </div>
+            {item.description && (
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {item.description}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <span class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#0077eb] group-hover:bg-[#005ec2] text-white text-xs sm:text-sm font-bold rounded-lg shadow-xs transition-colors w-full sm:w-auto text-center whitespace-nowrap">
+          <span>{item.amazonLabel || '30日間無料で試す'}</span>
+          <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+        </span>
+      </div>
     </a>
   </div>
 )}
